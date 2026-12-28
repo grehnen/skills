@@ -1,7 +1,5 @@
 * text=auto eol=lf
 
-# The rule above makes git convert Windows line endings (CRLF) to LF. Turn that off for third-party
-# skills and their patches. Otherwise a copy of an upstream file with CRLF would differ from the
-# original, and `bun run third-party update` would stop because it looks like an unsaved edit.
+# Keep upstream line endings, so these stay exact copies of upstream files, and patches against them.
 third-party/*/** -text
 patches/** -text

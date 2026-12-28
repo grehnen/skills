@@ -1,5 +1,11 @@
 {
   "skills": {
+    "cf-cli": {
+      "group": "cloudflare",
+      "repo": "cloudflare/skills",
+      "path": "skills/cf-cli",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
+    },
     "cloudflare": {
       "group": "cloudflare",
       "repo": "cloudflare/skills",
