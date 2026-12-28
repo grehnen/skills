@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "update-gitmojis": "bun scripts/update-gitmojis.ts"
+    "update-gitmojis": "bun scripts/update-gitmojis.ts",
+    "third-party": "bun scripts/third-party.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"

@@ -1,6 +1,5 @@
 {
   "name": "grehnen-skills",
-  "version": "0.1.0",
   "description": "Emil Grehn's agent skills: gitmoji commit messages and editing GitHub issue and PR bodies with gh.",
   "author": {
     "name": "Emil Grehn",

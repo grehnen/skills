@@ -1,0 +1,178 @@
+{
+  "skills": {
+    "cloudflare": {
+      "group": "cloudflare",
+      "repo": "cloudflare/skills",
+      "path": "skills/cloudflare",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
+    },
+    "code-review": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/code-review",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "codebase-design": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/codebase-design",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "diagnosing-bugs": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/diagnosing-bugs",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "domain-modeling": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/domain-modeling",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "frontend-design": {
+      "group": "general",
+      "repo": "anthropics/skills",
+      "path": "skills/frontend-design",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    "gh-stack": {
+      "group": "general",
+      "repo": "github/gh-stack",
+      "path": "skills/gh-stack",
+      "commit": "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
+    },
+    "grill-me": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/grill-me",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "grill-with-docs": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/grill-with-docs",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "grilling": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/grilling",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "handoff": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/handoff",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "implement": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/implement",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "implement-spec": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/implement-spec",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "improve-codebase-architecture": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/improve-codebase-architecture",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "pr": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/pr",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "prototype": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/prototype",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "research": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/research",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "retro": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/retro",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "setup-matt-pocock-skills": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/setup-matt-pocock-skills",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "tdd": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/tdd",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "teach": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/teach",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "to-spec": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/to-spec",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "to-tickets": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/to-tickets",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "triage": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/triage",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "wait-what": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/wait-what",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "wayfinder": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/engineering/wayfinder",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    },
+    "workers-best-practices": {
+      "group": "cloudflare",
+      "repo": "cloudflare/skills",
+      "path": "skills/workers-best-practices",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
+    },
+    "wrangler": {
+      "group": "cloudflare",
+      "repo": "cloudflare/skills",
+      "path": "skills/wrangler",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
+    },
+    "writing-for-agents": {
+      "group": "general",
+      "repo": "mattpocock/skills",
+      "path": "skills/productivity/writing-for-agents",
+      "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18"
+    }
+  }
+}

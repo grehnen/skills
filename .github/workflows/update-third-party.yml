@@ -1,0 +1,31 @@
+name: Update third-party skills
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - id: update
+        run: bun run third-party update
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update-third-party
+          delete-branch: true
+          commit-message: "⬆️ Update third-party skills"
+          title: "⬆️ Update third-party skills"
+          body: ${{ steps.update.outputs.summary }}
+      # Without other updates there is no PR to report this in.
+      - if: steps.update.outputs.kept != '0'
+        run: |
+          echo "Some skills could not be updated. See the output of the update step."
+          exit 1
