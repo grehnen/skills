@@ -33,7 +33,7 @@ For Claude Code in the cloud, add the marketplace at [claude.ai/customize/plugin
 - **cloudflare**: for projects on Cloudflare. Add these to the project that needs them, and commit the result:
 
   ```bash
-  bunx skills add grehnen/skills --skill cloudflare wrangler
+  bunx skills add grehnen/skills --skill cloudflare workers-best-practices
   ```
 
 `third-party/lock.json` records the repo and commit each copy came from. The skills belong to their authors. Their licenses are in each group's `licenses/` folder, or in the skill's own folder.
