@@ -46,7 +46,7 @@ bun run third-party add owner/repo <group> <skill>
 
 A new group gets its own entry in `.claude-plugin/marketplace.json`.
 
-To remove a skill, delete its folder, its entry in `third-party/lock.json` and its patch.
+To remove a skill, delete its folder, its entry in `third-party/lock.json` and its patch. Then run `bun run third-party patch` to update the marketplace.
 
 ### Modifying a skill
 

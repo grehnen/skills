@@ -21,12 +21,45 @@
     {
       "name": "general",
       "source": "./third-party/general",
-      "description": "Third-party skills for any project: planning, specs, TDD, debugging, code review, stacked PRs and frontend design."
+      "description": "Third-party skills for any project: planning, specs, TDD, debugging, code review, stacked PRs and frontend design.",
+      "skills": [
+        "./skills/code-review",
+        "./skills/codebase-design",
+        "./skills/diagnosing-bugs",
+        "./skills/domain-modeling",
+        "./skills/frontend-design",
+        "./skills/gh-stack",
+        "./skills/grill-me",
+        "./skills/grill-with-docs",
+        "./skills/grilling",
+        "./skills/handoff",
+        "./skills/implement",
+        "./skills/implement-spec",
+        "./skills/improve-codebase-architecture",
+        "./skills/pr",
+        "./skills/prototype",
+        "./skills/research",
+        "./skills/retro",
+        "./skills/setup-matt-pocock-skills",
+        "./skills/tdd",
+        "./skills/teach",
+        "./skills/to-spec",
+        "./skills/to-tickets",
+        "./skills/triage",
+        "./skills/wait-what",
+        "./skills/wayfinder",
+        "./skills/writing-for-agents"
+      ]
     },
     {
       "name": "cloudflare",
       "source": "./third-party/cloudflare",
-      "description": "Third-party skills for projects on Cloudflare: Workers best practices, Wrangler and the wider platform."
+      "description": "Third-party skills for projects on Cloudflare: Workers best practices, Wrangler and the wider platform.",
+      "skills": [
+        "./skills/cloudflare",
+        "./skills/workers-best-practices",
+        "./skills/wrangler"
+      ]
     }
   ]
 }
