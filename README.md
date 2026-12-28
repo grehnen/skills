@@ -38,15 +38,14 @@ For Claude Code in the cloud, add the marketplace at [claude.ai/customize/plugin
 
 `third-party/lock.json` records the repo and commit each copy came from. The skills belong to their authors. Their licenses are in each group's `licenses/` folder, or in the skill's own folder.
 
-### Adding a skill
+### Adding and removing skills
 
 ```bash
 bun run third-party add owner/repo <group> <skill>
+bun run third-party remove <skill>
 ```
 
-A new group gets its own entry in `.claude-plugin/marketplace.json`.
-
-To remove a skill, delete its folder, its entry in `third-party/lock.json` and its patch. Then run `bun run third-party patch` to update the marketplace.
+A new group gets its own entry in `.claude-plugin/marketplace.json`. Removing a skill also deletes its patch, and removing the last skill in a group deletes the group.
 
 ### Modifying a skill
 

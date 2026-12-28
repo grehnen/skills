@@ -2,6 +2,7 @@
 // Manages the copies of other people's skills in third-party/<group>/skills/.
 //
 //   bun run third-party add <owner/repo>[@commit] <group> <skill...>   copy skills into a group
+//   bun run third-party remove <skill...>                              remove copies and their patches
 //   bun run third-party patch                                          save local edits as patches
 //   bun run third-party update                                         update all copies, keeping patches
 //
@@ -44,7 +45,11 @@ async function writeLock(lock: Lock) {
 // the ones a plugin lists.
 async function syncMarketplace(skills: Lock['skills']) {
   const marketplace = (await Bun.file(MARKETPLACE).json()) as { plugins: Plugin[] };
-  for (const group of new Set(Object.values(skills).map((skill) => skill.group))) {
+  const groups = new Set(Object.values(skills).map((skill) => skill.group));
+  marketplace.plugins = marketplace.plugins.filter(
+    (plugin) => !plugin.source.startsWith('./third-party/') || groups.has(plugin.name),
+  );
+  for (const group of groups) {
     let plugin = marketplace.plugins.find((plugin) => plugin.name === group);
     if (!plugin) {
       plugin = {
@@ -141,12 +146,15 @@ async function replaceDir(from: string, to: string) {
   await cp(from, to, { recursive: true });
 }
 
+const licenseFile = (repo: string, group: string) =>
+  join(ROOT, 'third-party', group, 'licenses', `${repo.replace('/', '-')}.txt`);
+
 // Copies must carry their license. Repo-wide ones go next to the group's skills, so they ship with the plugin.
 async function copyLicense(repo: string, repoDir: string, group: string, skillDirs: string[]) {
   const isLicense = (file: string) => /^(license|licence|copying)/i.test(file);
   const license = (await readdir(repoDir)).find(isLicense);
   if (license) {
-    const target = join(ROOT, 'third-party', group, 'licenses', `${repo.replace('/', '-')}.txt`);
+    const target = licenseFile(repo, group);
     await mkdir(dirname(target), { recursive: true });
     await cp(join(repoDir, license), target);
     return;
@@ -185,6 +193,28 @@ async function add(spec: string, group: string, names: string[]) {
     await replaceDir(join(repoDir, skill.path), copyDir(name, skill));
     lock.skills[name] = skill;
     console.log(`Added ${name} to ${group}`);
+  }
+  await writeLock(lock);
+}
+
+async function remove(names: string[]) {
+  const lock = await readLock();
+  const unknown = names.filter((name) => !Object.hasOwn(lock.skills, name));
+  if (unknown.length > 0) throw new Error(`Not a third-party skill: ${unknown.join(', ')}`);
+
+  for (const name of new Set(names)) {
+    const skill = lock.skills[name]!;
+    await rm(copyDir(name, skill), { recursive: true, force: true });
+    await rm(patchFile(name), { force: true });
+    delete lock.skills[name];
+
+    const group = Object.values(lock.skills).filter((other) => other.group === skill.group);
+    if (group.length === 0) {
+      await rm(join(ROOT, 'third-party', skill.group), { recursive: true, force: true });
+    } else if (!group.some((other) => other.repo === skill.repo)) {
+      await rm(licenseFile(skill.repo, skill.group), { force: true });
+    }
+    console.log(`Removed ${name} from ${skill.group}`);
   }
   await writeLock(lock);
 }
@@ -266,9 +296,10 @@ async function update() {
 try {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'add' && args.length >= 3) await add(args[0]!, args[1]!, args.slice(2));
+  else if (command === 'remove' && args.length >= 1) await remove(args);
   else if (command === 'patch' && args.length === 0) await patch();
   else if (command === 'update' && args.length === 0) await update();
-  else throw new Error('Usage: bun run third-party add <owner/repo>[@commit] <group> <skill...> | patch | update');
+  else throw new Error('Usage: bun run third-party add <owner/repo>[@commit] <group> <skill...> | remove <skill...> | patch | update');
 } catch (error) {
   console.error(error instanceof Error ? error.message : error);
   process.exitCode = 1;
