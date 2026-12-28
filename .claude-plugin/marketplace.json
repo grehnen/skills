@@ -4,7 +4,7 @@
     "name": "Emil Grehn",
     "url": "https://github.com/grehnen"
   },
-  "description": "Emil Grehn's agent skills, as an installable Claude Code plugin.",
+  "description": "Emil Grehn's agent skills, plus a collection of third-party skills.",
   "plugins": [
     {
       "name": "grehnen-skills",
@@ -17,6 +17,16 @@
         "gitmoji",
         "github"
       ]
+    },
+    {
+      "name": "general",
+      "source": "./third-party/general",
+      "description": "Third-party skills for any project: planning, specs, TDD, debugging, code review, stacked PRs and frontend design."
+    },
+    {
+      "name": "cloudflare",
+      "source": "./third-party/cloudflare",
+      "description": "Third-party skills for projects on Cloudflare: Workers best practices, Wrangler and the wider platform."
     }
   ]
 }

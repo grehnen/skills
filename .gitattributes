@@ -1,1 +1,5 @@
 * text=auto eol=lf
+
+# Exact copies of upstream files, and patches against them.
+third-party/*/** -text
+patches/** -text
