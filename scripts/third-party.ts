@@ -15,6 +15,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 
 type Skill = { group: string; repo: string; path: string; commit: string };
+type Plugin = { name: string; source: string; description: string; skills?: string[] };
 type Lock = { skills: Record<string, Skill> };
 
 const ROOT = join(import.meta.dir, '..');
@@ -36,6 +37,29 @@ async function writeLock(lock: Lock) {
     Object.entries(lock.skills).sort(([a], [b]) => (a < b ? -1 : 1)),
   );
   await writeJson(LOCK, { skills });
+  await syncMarketplace(skills);
+}
+
+// Each group is a plugin. Claude Code finds the skills by itself, but the skills CLI only groups
+// the ones a plugin lists.
+async function syncMarketplace(skills: Lock['skills']) {
+  const marketplace = (await Bun.file(MARKETPLACE).json()) as { plugins: Plugin[] };
+  for (const group of new Set(Object.values(skills).map((skill) => skill.group))) {
+    let plugin = marketplace.plugins.find((plugin) => plugin.name === group);
+    if (!plugin) {
+      plugin = {
+        name: group,
+        source: `./third-party/${group}`,
+        description: `Third-party skills: ${group}.`,
+      };
+      marketplace.plugins.push(plugin);
+      console.log(`Added the ${group} plugin to marketplace.json. Edit its description there.`);
+    }
+    plugin.skills = Object.keys(skills)
+      .filter((name) => skills[name]!.group === group)
+      .map((name) => `./skills/${name}`);
+  }
+  await writeJson(MARKETPLACE, marketplace);
 }
 
 const temp = await mkdtemp(join(tmpdir(), 'third-party-'));
@@ -163,27 +187,17 @@ async function add(spec: string, group: string, names: string[]) {
     console.log(`Added ${name} to ${group}`);
   }
   await writeLock(lock);
-
-  const marketplace = await Bun.file(MARKETPLACE).json();
-  if (!marketplace.plugins.some((plugin: { name: string }) => plugin.name === group)) {
-    marketplace.plugins.push({
-      name: group,
-      source: `./third-party/${group}`,
-      description: `Third-party skills: ${group}.`,
-    });
-    await writeJson(MARKETPLACE, marketplace);
-    console.log(`Added the ${group} plugin to marketplace.json. Edit its description there.`);
-  }
 }
 
 async function patch() {
-  const { skills } = await readLock();
+  const lock = await readLock();
   await Promise.all(
-    Object.entries(skills).map(async ([name, skill]) => {
+    Object.entries(lock.skills).map(async ([name, skill]) => {
       const upstream = join(await checkout(skill.repo, skill.commit), skill.path);
       if (await savePatch(name, upstream, copyDir(name, skill))) console.log(`Patched: ${name}`);
     }),
   );
+  await writeLock(lock);
 }
 
 async function update() {
