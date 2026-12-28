@@ -54,12 +54,11 @@
     {
       "name": "cloudflare",
       "source": "./third-party/cloudflare",
-      "description": "Third-party skills for projects on Cloudflare: Workers best practices, Wrangler and the wider platform.",
+      "description": "Third-party skills for projects on Cloudflare: Workers best practices, the Cloudflare CLI (cf) and the wider platform.",
       "skills": [
         "./skills/cf-cli",
         "./skills/cloudflare",
-        "./skills/workers-best-practices",
-        "./skills/wrangler"
+        "./skills/workers-best-practices"
       ]
     }
   ]

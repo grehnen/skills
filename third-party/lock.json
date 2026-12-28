@@ -168,12 +168,6 @@
       "path": "skills/workers-best-practices",
       "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
     },
-    "wrangler": {
-      "group": "cloudflare",
-      "repo": "cloudflare/skills",
-      "path": "skills/wrangler",
-      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad"
-    },
     "writing-for-agents": {
       "group": "general",
       "repo": "mattpocock/skills",
